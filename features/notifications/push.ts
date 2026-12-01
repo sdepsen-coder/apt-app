@@ -69,7 +69,15 @@ export function usePushSetup(profileId: string | undefined, role: UserRole | und
       const data = response?.notification.request.content.data as
         { relatedTable?: string; relatedId?: string } | undefined;
       const href = notificationHref(role, data?.relatedTable ?? null, data?.relatedId ?? null);
-      if (href) router.push(href);
+      if (!href) return;
+      // Soğuk açılışta navigatör henüz hazır olmayabilir: bir sonraki turda dene, hata uygulamayı düşürmesin.
+      setTimeout(() => {
+        try {
+          router.push(href);
+        } catch (e) {
+          console.warn('[push] bildirim yönlendirmesi başarısız', e);
+        }
+      }, 300);
     };
     // Uygulama kapalıyken bildirimle açıldıysa
     open(Notifications.getLastNotificationResponse());

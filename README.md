@@ -133,6 +133,23 @@ npx eas-cli@latest build --profile development --platform android   # bulutta
 
 `app.json` içindeki `com.example.apartman` paket kimliğini kendi kimliğinizle değiştirin.
 
+### EAS ile derleme (development / preview / production)
+
+`eas.json` üç profil tanımlar: `development` (development client, dahili dağıtım APK), `preview` (dahili APK) ve `production`.
+
+```bash
+npx eas-cli@latest init                                   # EAS projesini oluşturur (push için gerekli projectId)
+npx eas-cli@latest env:create --name EXPO_PUBLIC_SUPABASE_URL --value https://xxxx.supabase.co --visibility plaintext --environment development --environment preview --environment production
+npx eas-cli@latest env:create --name EXPO_PUBLIC_SUPABASE_ANON_KEY --value <anon-key> --visibility plaintext --environment development --environment preview --environment production
+npx eas-cli@latest build --profile development --platform android
+```
+
+`.env` dosyası buluta yüklenmez; derleme için `EXPO_PUBLIC_*` değişkenlerini EAS ortam değişkeni olarak tanımlayın. Yine de yalnızca anon (public) anahtar kullanın.
+
+### Sürekli entegrasyon
+
+`.github/workflows/ci.yml`, her PR ve `main` push'unda `typecheck`, `lint`, `format:check` ve `npm test` (unit + migration/RLS testleri) çalıştırır.
+
 ### Komutlar
 
 ```bash
