@@ -1,0 +1,30 @@
+node_modules/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+*.tsbuildinfo
+.DS_Store
+*.pem
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+.metro-health-check*
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# Secret'lar: .env.example hariç hiçbir env dosyası repoya girmez
+.env
+.env.*
+!.env.example
+
+# Native klasörler (Continuous Native Generation)
+/ios
+/android
+
+# Supabase CLI
+supabase/.branches
+supabase/.temp
